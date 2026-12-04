@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COIN-OP.PY Arcade</title>
-<meta name="description" content="Ten classic arcade games, translated routine by routine from their original machine code into native Python with pygame-ce.">
+<meta name="description" content="Twelve classic arcade games, translated routine by routine from their original machine code into native Python with pygame-ce.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -75,12 +75,9 @@ h2{font-family:"Press Start 2P",monospace;font-weight:400;font-size:clamp(20px,3
 .cab p{margin:6px 16px 10px;color:#cfcaf0;flex:1}
 .keys{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
 .keys kbd{font:inherit;font-size:18px;color:var(--dim);border:1px solid var(--line);border-bottom-width:3px;padding:1px 7px;border-radius:4px;background:#0b0916}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border-top:2px solid var(--line)}
+.acts{display:grid;border-top:2px solid var(--line)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-family:"Press Start 2P",monospace;font-size:11px;text-decoration:none;background:var(--panel);color:var(--ink)}
-.btn.play{color:#05040c;background:var(--c)}
-.btn.play:hover{filter:brightness(1.15)}
-.btn.src:hover{background:var(--panel2);color:var(--cyan)}
-.btn.soon{color:var(--dim);background:#0b0916;cursor:default}
+.btn.src:hover,.btn.src:focus-visible{background:var(--c);color:#05040c}
 .empty{color:var(--dim);padding:30px 0}
 /* how */
 .how{background:linear-gradient(180deg,var(--bg),#0d0a1c 30%,var(--bg))}
@@ -127,20 +124,20 @@ footer p{margin:0;max-width:46em}
   <div class="crt">
     <div class="glass">
       <canvas id="sky" aria-hidden="true"></canvas>
-      <div class="hud px"><span>1UP <b id="cr1">00</b></span><span>HI-SCORE <b>46324</b></span><span>CREDIT <b id="cr">00</b></span></div>
+      <div class="hud px"><span>1UP <b id="cr1">00</b></span><span>HI-SCORE <b>50225</b></span><span>CREDIT <b id="cr">00</b></span></div>
       <div class="ov">
         <div class="blink px">INSERT COIN</div>
         <h1 class="px">COIN-OP<br>.PY</h1>
-        <div class="tag">Ten arcade classics from 1978 to 1984, translated routine by routine from their original machine code into native Python. No emulator. No ROMs. Just pygame-ce.</div>
+        <div class="tag">Twelve arcade classics from 1978 to 1984, translated routine by routine from their original machine code into native Python. No emulation, just readable code and pygame-ce.</div>
         <button class="coin" id="coin">▸ INSERT COIN</button>
         <div class="np" aria-live="polite" id="np">NOW SHOWING: SPACE INVADERS · 1978</div>
       </div>
     </div>
   </div>
   <div class="stats">
-    <div><b>10</b><span>arcade games</span></div>
+    <div><b>12</b><span>arcade games</span></div>
     <div><b>5</b><span>CPU families decoded</span></div>
-    <div><b>46K</b><span>lines of Python</span></div>
+    <div><b>50K</b><span>lines of Python</span></div>
     <div><b>0</b><span>emulators used</span></div>
   </div>
 </div></header>
@@ -148,7 +145,7 @@ footer p{margin:0;max-width:46em}
 <main>
 <section class="band" id="games"><div class="wrap">
   <h2>Select your game</h2>
-  <p class="lede">Each cabinet below is a separate GitHub project. Press <b>Play</b> to run it in your browser, or <b>Source</b> to read the Python next to the original logic.</p>
+  <p class="lede">Each cabinet below is a separate GitHub project. Open the source to read the Python side by side with the original logic, then download it and play it on your own machine.</p>
   <div class="filters" role="group" aria-label="Filter by original CPU"><span class="lab">CPU ▸</span><span id="chips"></span></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -161,7 +158,7 @@ footer p{margin:0;max-width:46em}
     <div class="step"><div class="n">STAGE 2</div><h3>Translate routine by routine</h3><p>Rewrite each routine as native Python, with no CPU emulation. Integer maths, state machines and data-driven flight paths are kept as the originals had them.</p></div>
     <div class="step"><div class="n">STAGE 3</div><h3>Prove it against MAME</h3><p>Replay recorded games and compare RAM, scores and video frame by frame against the real arcade board running in MAME until they match.</p></div>
   </div>
-  <div class="cpus"><div><b>Intel 8080</b> · Taito</div><div><b>Zilog Z80</b> · Namco, Konami</div><div><b>MOS 6502</b> · Atari</div><div><b>Motorola 6809</b> · Atari</div><div><b>Motorola 68010</b> · Atari Games</div></div>
+  <div class="cpus"><div><b>Intel 8080</b> · Taito</div><div><b>Zilog Z80</b> · Namco, Konami, Tehkan</div><div><b>MOS 6502</b> · Atari</div><div><b>Motorola 6809</b> · Atari</div><div><b>Motorola 68010</b> · Atari Games</div></div>
 </div></section>
 
 <section class="band" id="scores"><div class="wrap">
@@ -175,15 +172,13 @@ footer p{margin:0;max-width:46em}
 </main>
 
 <footer class="band"><div class="wrap">
-  <p>COIN-OP.PY is a fan-made, non-commercial study of classic arcade software. It is not affiliated with or endorsed by Atari, Namco, Taito, Konami or Lucasfilm. Game names and trademarks belong to their owners, and the credit for the original engineering belongs to the people who built these machines.</p>
+  <p>COIN-OP.PY is a fan-made, non-commercial study of classic arcade software. It is not affiliated with or endorsed by Atari, Namco, Taito, Konami, Tehkan or Lucasfilm. Game names and trademarks belong to their owners, and the credit for the original engineering belongs to the people who built these machines.</p>
   <p>Built by <a href="https://github.com/milkeybabes">milkeybabes</a> with Python &amp; pygame-ce.<br>↑↑↓↓←→←→BA</p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-// ===== CONFIG: add a repo name here once its browser build is published on GitHub Pages =====
-const LIVE = [];   // e.g. ['asteroids','Galaga']
 const USER = 'milkeybabes';
 
 const G = [
@@ -211,9 +206,15 @@ const G = [
  {r:'scramble',t:'SCRAMBLE',y:1981,m:'Konami',cpu:'Z80',c:'#ff9a3d',k:'scr',loc:4194,
   d:'Scrolls without a break through all six landscape stages: fuel, bombs, ground rockets and the base, with sound recorded from MAME.',
   keys:['Arrows move','Z fire','X bomb','Enter start']},
+ {r:'Xevious',t:'XEVIOUS',y:1982,m:'Namco',cpu:'Z80',c:'#9be34f',k:'xev',loc:1459,
+  d:'The Zapper and Blaster over one shared landscape: 748 area events, integer movement vectors and adaptive enemy selection, translated from the Z80 disassembly. Xevious was also the reference for WAR, my own BBC Micro game.',
+  keys:['5 coin','1 start','Arrows move','Z zapper','X blaster']},
  {r:'Star_Wars',t:'STAR WARS',y:1983,m:'Atari',cpu:'6809',c:'#ffe14d',k:'sw',loc:4205,
   d:'Atari’s colour-vector X-wing run rebuilt from its archived assembly source: the space battle, the surface towers, the trench and the final shot.',
   keys:['Mouse aim','Click fire','5 coin','1 start']},
+ {r:'Starforce',t:'STAR FORCE',y:1984,m:'Tehkan',cpu:'Z80',c:'#3d9bff',k:'sf',loc:2442,
+  d:'Floating islands over three parallax tile planes, all 22 enemy families from the 292-record wave stream, and the famous soundtrack played by a native SN76489 synth and sequencer.',
+  keys:['5 coin','1 start','Arrows move','Space fire']},
  {r:'MarbleMadness',t:'MARBLE MADNESS',y:1984,m:'Atari Games',cpu:'68010',c:'#b18cff',k:'mm',loc:9626,
   d:'Rebuilt routine by routine and replayed against MAME until the marble, the scroll, the enemies and the score matched frame for frame. Comes with a full write-up.',
   keys:['Arrows roll','M trackball','5 coin','1 start']}
@@ -255,18 +256,16 @@ chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)retur
   for(const x of chips.children)x.setAttribute('aria-pressed',x.dataset.c===cpu);
   for(const el of grid.querySelectorAll('.cab'))el.hidden=!(cpu==='ALL'||el.dataset.cpu===cpu)});
 grid.innerHTML=G.map(g=>{
-  const live=LIVE.includes(g.r);
-  const play=live?`<a class="btn play" href="https://${USER}.github.io/${encodeURIComponent(g.r)}/">▶ PLAY</a>`:`<span class="btn soon" title="Browser build not published yet">COMING SOON</span>`;
   return `<article class="cab" style="--c:${g.c}" data-cpu="${g.cpu}">
     <div class="mq px">${esc(g.t)}</div>
     <div class="scr"><canvas data-k="${g.k}" data-c="${g.c}" aria-label="Animated preview for ${esc(g.t)}" role="img"></canvas></div>
     <div class="meta"><span>${g.y}</span><span>${esc(g.m)}</span><span>CPU ${g.cpu}</span></div>
     <p>${esc(g.d)}</p>
     <div class="keys">${g.keys.map(k=>`<kbd>${esc(k)}</kbd>`).join('')}</div>
-    <div class="acts">${play}<a class="btn src" href="https://github.com/${USER}/${encodeURIComponent(g.r)}">⌥ SOURCE</a></div>
+    <div class="acts"><a class="btn src" href="https://github.com/${USER}/${encodeURIComponent(g.r)}">⌥ VIEW SOURCE ON GITHUB</a></div>
   </article>`}).join('');
 grid.addEventListener('mouseover',e=>{const c=e.target.closest('.cab');if(c&&c!==grid._last){grid._last=c;beep(1200,.025)}});
-grid.addEventListener('click',e=>{if(e.target.closest('.btn.play,.btn.src'))beep(784,.08,'square',1568)});
+grid.addEventListener('click',e=>{if(e.target.closest('.btn.src'))beep(784,.08,'square',1568)});
 
 // ---------- high scores ----------
 const top=[...G].sort((a,b)=>b.loc-a.loc),mx=top[0].loc,ord=n=>n+(['TH','ST','ND','RD'][(n%100>10&&n%100<14)?0:Math.min(n%10,4)%4]||'TH');
@@ -338,6 +337,29 @@ const R={
   const cx=160+Math.sin(t*1.7)*40,cy=120+Math.sin(t*1.1)*24;x.strokeStyle='#ffe14d';x.lineWidth=1.5;
   x.beginPath();x.moveTo(cx-14,cy);x.lineTo(cx-5,cy);x.moveTo(cx+5,cy);x.lineTo(cx+14,cy);x.moveTo(cx,cy-14);x.lineTo(cx,cy-5);x.moveTo(cx,cy+5);x.lineTo(cx,cy+14);x.stroke();
   const f=(t*2)%1;if(f<.5){x.strokeStyle='#ff4d4d';x.beginPath();x.moveTo(10,230);x.lineTo(10+(cx-10)*f*2,230+(cy-230)*f*2);x.moveTo(310,230);x.lineTo(310+(cx-310)*f*2,230+(cy-230)*f*2);x.stroke()}},
+ xev(x,t,c){
+  const sc=t*40;x.fillStyle='#1d3b12';x.fillRect(0,0,320,240);
+  for(let k=0;k<26;k++){const fx=(k*73)%320,fy=((k*47+sc)%300)-30,fr=14+(k*13)%22;x.fillStyle=k%3?'#2f5e1c':'#3c7424';x.beginPath();x.ellipse(fx,fy,fr*1.4,fr,0,0,7);x.fill()}
+  x.strokeStyle='#a68a5b';x.lineWidth=10;x.beginPath();for(let y=-10;y<=250;y+=10){const X=170+50*Math.sin((y-sc)*.012);x[y<0?'moveTo':'lineTo'](X,y)}x.stroke();
+  x.fillStyle='#6b6f7a';for(let k=0;k<3;k++){const gy=((k*110+sc)%330)-30,gx=60+k*95;x.fillRect(gx-16,gy-6,32,12);x.fillStyle='#c9ced8';x.beginPath();x.arc(gx,gy,7,0,7);x.fill();x.fillStyle='#d9342b';x.beginPath();x.arc(gx,gy,2.5,0,7);x.fill();x.fillStyle='#6b6f7a'}
+  const px=160+Math.sin(t*1.2)*90,py=200;
+  x.strokeStyle='#ff4d4d';x.lineWidth=1.5;x.strokeRect(px-6,py-74,12,12);x.beginPath();x.moveTo(px-9,py-68);x.lineTo(px+9,py-68);x.moveTo(px,py-77);x.lineTo(px,py-59);x.stroke();
+  x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.moveTo(px+6,py+10);x.lineTo(px-4,py+26);x.lineTo(px+16,py+26);x.closePath();x.fill();
+  x.fillStyle='#e9e6ff';x.beginPath();x.moveTo(px,py-12);x.lineTo(px-11,py+10);x.lineTo(px,py+5);x.lineTo(px+11,py+10);x.closePath();x.fill();x.fillStyle='#3d9bff';x.fillRect(px-2,py-4,4,6);
+  x.fillStyle='#fff';for(let i=0;i<3;i++){const by=py-14-((t*320+i*60)%180);x.fillRect(px-6,by,2,7);x.fillRect(px+4,by,2,7)}
+  for(let i=0;i<4;i++){const a=t*1.5+i*1.6,ex=160+Math.cos(a)*110,ey=50+Math.sin(a*1.3)*30;x.fillStyle='#c9ced8';x.beginPath();x.ellipse(ex,ey,9,4,a,0,7);x.fill();x.fillStyle='#29f0ff';x.fillRect(ex-1.5,ey-1.5,3,3)}},
+ sf(x,t,c){
+  stars(x,t,70);
+  for(let k=0;k<6;k++){const iy=((k*90+t*55)%540)-120,ix=20+(k*131)%220,w=70+(k*37)%60,h=40+(k*29)%40;
+   x.fillStyle='#1b2a5c';x.fillRect(ix+6,iy+8,w,h);x.fillStyle='#2c4aa8';x.fillRect(ix,iy,w,h);x.fillStyle='#4c74e0';
+   for(let a=0;a<w;a+=12)for(let b=0;b<h;b+=12)if((a+b+k*12)%24===0)x.fillRect(ix+a+2,iy+b+2,8,8);
+   x.strokeStyle='#8fb4ff';x.lineWidth=1;x.strokeRect(ix+.5,iy+.5,w-1,h-1)}
+  for(let i=0;i<6;i++){const p=(t*.5+i*.08)%1,ex=60+p*200+Math.sin(p*9+i)*40,ey=20+Math.sin(p*Math.PI)*120;
+   x.fillStyle='#ffc53d';x.beginPath();x.moveTo(ex,ey+6);x.lineTo(ex-7,ey-5);x.lineTo(ex,ey-2);x.lineTo(ex+7,ey-5);x.closePath();x.fill()}
+  const px=160+Math.sin(t*1.4)*100,py=205;
+  x.fillStyle='#e9e6ff';x.beginPath();x.moveTo(px,py-12);x.lineTo(px-13,py+9);x.lineTo(px,py+4);x.lineTo(px+13,py+9);x.closePath();x.fill();
+  x.fillStyle='#ff4d4d';x.fillRect(px-2,py+4,4,5+Math.abs(Math.sin(t*30))*4);
+  x.fillStyle='#ffe14d';for(let i=0;i<4;i++){const by=py-16-((t*420+i*48)%200);x.fillRect(px-1.5,by,3,9)}},
  mm(x,t,c){
   const tw=26,th=13,ox=160,oy=20-((t*12)%th)*2;
   for(let j=0;j<44;j++)for(let i=-6;i<8;i++){const gx=ox+(i-j%2*.5)*tw,gy=oy+j*th/2*1.0;const h=(i*7+j*13)%5===0;
