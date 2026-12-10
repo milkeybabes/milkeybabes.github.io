@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michael Archer’s Arcade Memories</title>
-<meta name="description" content="Michael Archer’s Arcade Memories: fifteen games from the golden era of the arcades, translated routine by routine from their original machine code into native Python with pygame-ce.">
+<meta name="description" content="Michael Archer’s Arcade Memories: eighteen games from the golden era of the arcades, translated routine by routine from their original machine code into native Python with pygame-ce.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -101,6 +101,12 @@ h2{font-family:"Press Start 2P",monospace;font-weight:400;font-size:clamp(20px,3
 .row .nm span{position:relative;z-index:1}
 .row .s{text-align:right;font-variant-numeric:tabular-nums;color:#fff}
 .note{font-size:18px;color:var(--dim);text-align:center;margin-top:14px}
+/* thanks */
+.tk{max-width:760px;margin:0 auto;text-align:center;border:2px dashed var(--amber);border-radius:10px;padding:clamp(20px,4vw,40px);background:radial-gradient(ellipse at 50% 0,rgba(255,197,61,.12),transparent 70%)}
+.tk-h{font-size:clamp(16px,2.6vw,24px);color:var(--amber);text-shadow:0 0 12px rgba(255,197,61,.6);line-height:1.3}
+.tk p{color:#d8d3f5;max-width:36em;margin:14px auto 20px;text-wrap:pretty}
+.cof{display:inline-flex;align-items:center;text-decoration:none}
+.cof:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 /* footer */
 footer{border-top:2px solid var(--line);color:var(--dim);font-size:19px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
@@ -117,6 +123,7 @@ footer p{margin:0;max-width:46em}
   <a class="l" href="#games">Games</a>
   <a class="l" href="#how">How it's made</a>
   <a class="l" href="#scores">High scores</a>
+  <a class="l" href="#thanks">Coffee</a>
   <a class="l" href="https://github.com/milkeybabes">GitHub ↗</a>
   <button class="snd" id="snd" aria-pressed="false" title="Toggle sound effects">♪ Sound off</button>
 </div></nav>
@@ -125,21 +132,21 @@ footer p{margin:0;max-width:46em}
   <div class="crt">
     <div class="glass">
       <canvas id="sky" aria-hidden="true"></canvas>
-      <div class="hud px"><span>1UP <b id="cr1">00</b></span><span>HI-SCORE <b>62461</b></span><span>CREDIT <b id="cr">00</b></span></div>
+      <div class="hud px"><span>1UP <b id="cr1">00</b></span><span>HI-SCORE <b>71793</b></span><span>CREDIT <b id="cr">00</b></span></div>
       <div class="ov">
         <div class="blink px">INSERT COIN</div>
         <div class="who px">MICHAEL ARCHER’S</div>
         <h1 class="px">ARCADE MEMORIES</h1>
-        <div class="tag">Fifteen games from the golden era of the arcades, 1978 to 1984, each translated routine by routine from its original machine code into native Python.</div>
+        <div class="tag">Eighteen games from the golden era of the arcades, 1978 to 1984, each translated routine by routine from its original machine code into native Python.</div>
         <button class="coin" id="coin">▸ INSERT COIN</button>
         <div class="np" aria-live="polite" id="np">NOW SHOWING: SPACE INVADERS · 1978</div>
       </div>
     </div>
   </div>
   <div class="stats">
-    <div><b>15</b><span>arcade games</span></div>
+    <div><b>18</b><span>arcade games</span></div>
     <div><b>5</b><span>CPU families decoded</span></div>
-    <div><b>62K</b><span>lines of Python</span></div>
+    <div><b>72K</b><span>lines of Python</span></div>
     <div><b>0</b><span>emulators used</span></div>
   </div>
 </div></header>
@@ -173,9 +180,17 @@ footer p{margin:0;max-width:46em}
 </div></section>
 </main>
 
+<section class="band thanks" id="thanks"><div class="wrap">
+  <div class="tk">
+    <div class="px tk-h">THANKS FOR PLAYING</div>
+    <p>Each of these games took weeks of patient work to bring back, one routine at a time. I made them for the love of the golden era, not for money. But if they brought back a few happy memories for you too, you're welcome to buy me a coffee. It's never expected, and always appreciated.</p>
+    <a class="coin cof" href="https://buymeacoffee.com/mikeybabes" rel="noopener">▸ BUY ME A COFFEE</a>
+  </div>
+</div></section>
+
 <footer class="band"><div class="wrap">
   <p>Arcade Memories is a fan-made, non-commercial study of classic arcade software. It is not affiliated with or endorsed by Atari, Namco, Taito, Konami, Williams, Tehkan or Lucasfilm. Game names and trademarks belong to their owners, and the credit for the original engineering belongs to the people who built these machines.</p>
-  <p>Built by <a href="https://github.com/milkeybabes">milkeybabes</a> with Python &amp; pygame-ce.<br>↑↑↓↓←→←→BA</p>
+  <p>Built by Michael Archer (<a href="https://github.com/milkeybabes">milkeybabes</a>) with Python &amp; pygame-ce.<br><a href="https://buymeacoffee.com/mikeybabes" rel="noopener">Buy me a coffee</a><br>↑↑↓↓←→←→BA</p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -199,6 +214,9 @@ const G = [
  {r:'Missile_Command',t:'MISSILE COMMAND',y:1980,m:'Atari',cpu:'6502',c:'#e84dff',k:'mc',loc:4320,
   d:'Atari\u2019s 6502 source translated routine by routine, keeping its program labels, byte arithmetic, bitmap drawing and sound sequencer. Three bases, six cities and a trackball, played here with the mouse.',
   keys:['Mouse aim','Ctrl / Alt / Space fire','5 coin','1 start']},
+ {r:'BattleZone',t:'BATTLEZONE',y:1980,m:'Atari',cpu:'6502',c:'#a4ff00',k:'bz',loc:2441,
+  d:'One of the first real-time 3D arcade games, translated with its original wireframe geometry, twin-tread tank controls, vector lettering and sound sequences. No Math Box or vector-generator emulation needed.',
+  keys:['W S left tread','I K right tread','Space fire','1 start']},
  {r:'asteroids_deluxe',t:'ASTEROIDS DELUXE',y:1981,m:'Atari',cpu:'6502',c:'#29f0ff',k:'astd',loc:4484,
   d:'A source-guided rebuild with the Killer Satellite, shields and two-player alternation, drawn as vectors and compared against MAME 0.282.',
   keys:['← → rotate','↑ thrust','Ctrl fire','Shift shield']},
@@ -208,12 +226,18 @@ const G = [
  {r:'Defender',t:'DEFENDER',y:1981,m:'Williams',cpu:'6809',c:'#ff5a1f',k:'def',loc:4796,
   d:'Williams\u2019 side-scrolling rescue mission rebuilt from the game and sound-board assembly: Landers that abduct, Baiters, Bombers, smart bombs, hyperspace and the handwritten Williams intro.',
   keys:['A Z up / down','Alt reverse','R-Shift thrust','Enter fire','Space hyperspace']},
+ {r:'Stargate',t:'STARGATE',y:1981,m:'Williams',cpu:'6809',c:'#ff3dc8',k:'sg',loc:3967,
+  d:'The Defender sequel, rebuilt with its own fixed-point gameplay, packed-pixel renderer and Williams-style sound synthesis. Inviso, smart bombs, the Stargate and the Game Secrets and Hall of Fame screens.',
+  keys:['A Z up / down','Alt reverse','R-Shift thrust','Enter fire','L-Shift inviso']},
  {r:'Galaga',t:'GALAGA',y:1981,m:'Namco',cpu:'Z80',c:'#ff4d4d',k:'gg',loc:4947,
   d:'Galaga’s data-driven flight engine translated into standalone Python, built from disassembly study and checked frame by frame against MAME.',
   keys:['5 coin','1 start','← → move','Space fire']},
  {r:'scramble',t:'SCRAMBLE',y:1981,m:'Konami',cpu:'Z80',c:'#ff9a3d',k:'scr',loc:4194,
   d:'Scrolls without a break through all six landscape stages: fuel, bombs, ground rockets and the base, with sound recorded from MAME.',
   keys:['Arrows move','Z fire','X bomb','Enter start']},
+ {r:'Tempest',t:'TEMPEST',y:1981,m:'Atari',cpu:'6502',c:'#5b7bff',k:'tem',loc:2924,
+  d:'Atari\u2019s colour-vector tube shooter, translated from the original source: all 99 levels, the sixteen original wells, five enemy families, the Superzapper and dual POKEY sound.',
+  keys:['Mouse / wheel spin','\u2190 \u2192 spin','Space fire','Shift superzap']},
  {r:'Xevious',t:'XEVIOUS',y:1982,m:'Namco',cpu:'Z80',c:'#9be34f',k:'xev',loc:1459,
   d:'The Zapper and Blaster over one shared landscape: 748 area events, integer movement vectors and adaptive enemy selection, translated from the Z80 disassembly.',
   keys:['5 coin','1 start','Arrows move','Z zapper','X blaster']},
@@ -380,16 +404,44 @@ const R={
   for(let k=0;k<3;k++){const p=((t*.7+k*.33)%1),ex=60+k*100+Math.sin(t+k)*30,ey=70+k*25,r=p<.6?p/.6*22:22*(1-(p-.6)/.4);
    x.fillStyle=['#e84dff','#ffe14d','#29f0ff'][Math.floor(t*12+k)%3];x.globalAlpha=.85;x.beginPath();x.arc(ex,ey,Math.max(0,r),0,7);x.fill();x.globalAlpha=1}
   const cx=160+Math.sin(t*.9)*100,cy=100+Math.sin(t*1.4)*40;x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.moveTo(cx-7,cy);x.lineTo(cx+7,cy);x.moveTo(cx,cy-7);x.lineTo(cx,cy+7);x.stroke()},
- def(x,t,c){
+ def(x,t,c,sg){
   stars(x,0,0);const sc=t*90;
   x.strokeStyle='#4dff7a';x.lineWidth=1;x.strokeRect(80,4,160,26);x.strokeStyle='#29f0ff';x.beginPath();x.moveTo(0,34);x.lineTo(320,34);x.stroke();
-  x.strokeStyle='#ff5a1f';x.lineWidth=1.5;x.beginPath();for(let X=0;X<=320;X+=6){const k=(X+sc)*.04,Y=205-Math.abs(((k*7)%20)-10)*2.4-Math.abs(((k*3)%14)-7)*2;x[X?'lineTo':'moveTo'](X,Y)}x.stroke();
+  x.strokeStyle=sg?'#ff3dc8':'#ff5a1f';x.lineWidth=1.5;x.beginPath();for(let X=0;X<=320;X+=6){const k=(X+sc)*.04,Y=205-Math.abs(((k*7)%20)-10)*2.4-Math.abs(((k*3)%14)-7)*2;x[X?'lineTo':'moveTo'](X,Y)}x.stroke();
   for(let i=0;i<9;i++){x.fillStyle=i%3?'#4dff7a':'#ff4d4d';x.fillRect(84+((i*37+t*8)%150),8+(i*7)%18,2,2)}x.fillStyle='#fff';x.fillRect(158,16,3,3);
   for(let i=0;i<4;i++){const ex=((i*95-sc*.6)%400+400)%400-40,ey=80+((i*41)%70)+Math.sin(t*2+i)*14;
    x.fillStyle='#4dff7a';x.fillRect(ex-6,ey-4,12,6);x.fillStyle='#ffe14d';x.fillRect(ex-3,ey-6,6,2);x.fillStyle='#4dff7a';x.fillRect(ex-6,ey+2,2,4);x.fillRect(ex+4,ey+2,2,4)}
   for(let i=0;i<3;i++){const hx=((i*130-sc)%420+420)%420-50;x.fillStyle='#b18cff';x.fillRect(hx,206,2,6)}
   const py=110+Math.sin(t*.8)*45;x.fillStyle='#e9e6ff';x.beginPath();x.moveTo(110,py);x.lineTo(84,py-6);x.lineTo(84,py+5);x.closePath();x.fill();x.fillStyle='#ff4d4d';x.fillRect(78,py-2,6,4);
   const lp=(t*3)%1;if(lp<.5){const g=x.createLinearGradient(112,0,320,0);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,90,31,0)');x.fillStyle=g;x.fillRect(112,py-1,210*lp*2,2)}},
+ sg(x,t,c){R.def(x,t,c,1);
+  const gx=((200-t*90*.6)%420+420)%420-50,gy=100,p=.5+.5*Math.sin(t*6);x.strokeStyle=`rgba(255,61,200,${.5+p*.5})`;x.lineWidth=2;
+  for(let k=0;k<3;k++){const w=14+k*7+p*3,h=20+k*9+p*3;x.strokeRect(gx-w/2,gy-h/2,w,h)}},
+ bz(x,t,c){
+  const G='#a4ff00',hz=128;x.strokeStyle=G;x.lineWidth=1.2;x.shadowColor=G;x.shadowBlur=5;
+  x.beginPath();x.moveTo(0,hz);x.lineTo(320,hz);x.stroke();
+  const pan=t*14;x.beginPath();for(let X=0;X<=320;X+=8){const k=(X+pan)%640,Y=hz-8-Math.abs(((k*.06)%6)-3)*6-Math.max(0,22-Math.abs(((k+200)%640)-320)*.5)*(((k+200)%640)<400?1:0);x[X?'lineTo':'moveTo'](X,Y)}x.stroke();
+  const fx=((260-pan)%640+640)%640-160;x.beginPath();x.moveTo(fx-24,hz-4);x.lineTo(fx-6,hz-30);x.lineTo(fx+6,hz-30);x.lineTo(fx+24,hz-4);x.stroke();
+  const a=t*.7,P=(X,Y,Z)=>{const cx=Math.cos(a),sx=Math.sin(a),rx=X*cx-Z*sx,rz=X*sx+Z*cx+60,f=150/rz;return[190+Math.sin(t*.3)*60+rx*f,hz+12-Y*f]};
+  const V=[[-10,0,-14],[10,0,-14],[10,0,14],[-10,0,14],[-7,6,-9],[7,6,-9],[7,6,9],[-7,6,9],[-4,6,-4],[4,6,-4],[4,10,-4],[-4,10,-4],[-1,8,-4],[1,8,-4],[-1,8,-18],[1,8,-18]];
+  const E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7],[8,9],[9,10],[10,11],[11,8],[12,14],[13,15],[14,15]];
+  const pts=V.map(v=>P(...v));x.beginPath();for(const [i,j] of E){x.moveTo(...pts[i]);x.lineTo(...pts[j])}x.stroke();
+  x.beginPath();x.moveTo(160,hz-30);x.lineTo(160,hz-12);x.moveTo(160,hz+12);x.lineTo(160,hz+30);x.moveTo(140,hz-30);x.lineTo(180,hz-30);x.moveTo(140,hz+30);x.lineTo(180,hz+30);x.stroke();
+  x.strokeStyle='#ff4d4d';x.shadowColor='#ff4d4d';x.beginPath();x.arc(160,30,22,0,7);x.stroke();
+  x.beginPath();x.moveTo(160,30);x.lineTo(160+Math.cos(t*3)*22,30+Math.sin(t*3)*22);x.stroke();x.fillStyle='#ff4d4d';x.fillRect(170,22,3,3);
+  x.shadowBlur=0;x.fillStyle=G;x.font='9px monospace';x.fillText('ENEMY IN RANGE',8,14)},
+ tem(x,t,c){
+  const N=16,cx=160,cy=112,far=.14,ring=s=>Array.from({length:N},(_,i)=>{const a=i/N*Math.PI*2-Math.PI/2;return[cx+Math.cos(a)*s*138,cy+Math.sin(a)*s*104]});
+  const near=ring(1),deep=ring(far);x.strokeStyle='#5b7bff';x.lineWidth=1.3;x.shadowColor='#5b7bff';x.shadowBlur=6;
+  x.beginPath();near.forEach((p,i)=>x[i?'lineTo':'moveTo'](...p));x.closePath();deep.forEach((p,i)=>x[i?'lineTo':'moveTo'](...p));x.closePath();x.stroke();
+  x.beginPath();for(let i=0;i<N;i++){x.moveTo(...near[i]);x.lineTo(...deep[i])}x.stroke();
+  const lerp=(i,d)=>{const a=near[i%N],b=deep[i%N];return[b[0]+(a[0]-b[0])*d,b[1]+(a[1]-b[1])*d]};
+  for(let e=0;e<5;e++){const lane=(e*3+Math.floor(t*.5+e))%N,d=((t*.25+e*.2)%1)**1.4,p=lerp(lane,d),q=lerp(lane+1,d);
+   x.strokeStyle='#ff3b3b';x.shadowColor='#ff3b3b';const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(mx,my-4*d);x.lineTo(q[0],q[1]);x.lineTo(mx,my+4*d);x.closePath();x.stroke()}
+  const cl=Math.floor(t*1.5)%N,a=near[cl],b=near[(cl+1)%N];x.strokeStyle='#ffe14d';x.shadowColor='#ffe14d';x.lineWidth=2;
+  const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],o=[(m[0]-cx)*.12,(m[1]-cy)*.12];x.beginPath();x.moveTo(...a);x.lineTo(m[0]+o[0],m[1]+o[1]);x.lineTo(...b);x.lineTo(m[0]-o[0]*.3,m[1]-o[1]*.3);x.closePath();x.stroke();
+  for(let k=0;k<3;k++){const d=1-((t*2.2+k*.33)%1),p=lerp(cl,d),q=lerp(cl+1,d);x.fillStyle='#fff';x.fillRect((p[0]+q[0])/2-1.5,(p[1]+q[1])/2-1.5,3,3)}
+  x.shadowBlur=0},
  rob(x,t,c){
   x.strokeStyle=['#ff4d4d','#ffe14d','#29f0ff','#e84dff'][Math.floor(t*4)%4];x.lineWidth=3;x.strokeRect(6,10,308,222);
   const px=160+Math.sin(t*.9)*60,py=125+Math.sin(t*1.3)*45;
