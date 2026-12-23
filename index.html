@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michael Archer’s Arcade Memories</title>
-<meta name="description" content="Michael Archer’s Arcade Memories: twenty-four games from the golden era of the arcades, translated routine by routine from their original machine code into native Python with pygame-ce.">
+<meta name="description" content="Michael Archer’s Arcade Memories: twenty-seven games from the golden era of the arcades, translated routine by routine from their original machine code into native Python with pygame-ce.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -132,21 +132,21 @@ footer p{margin:0;max-width:46em}
   <div class="crt">
     <div class="glass">
       <canvas id="sky" aria-hidden="true"></canvas>
-      <div class="hud px"><span>1UP <b id="cr1">00</b></span><span>HI-SCORE <b>103376</b></span><span>CREDIT <b id="cr">00</b></span></div>
+      <div class="hud px"><span>1UP <b id="cr1">00</b></span><span>HI-SCORE <b>111449</b></span><span>CREDIT <b id="cr">00</b></span></div>
       <div class="ov">
         <div class="blink px">INSERT COIN</div>
         <div class="who px">MICHAEL ARCHER’S</div>
         <h1 class="px">ARCADE MEMORIES</h1>
-        <div class="tag">Twenty-four games from the golden era of the arcades, 1978 to 1986, each translated routine by routine from its original machine code into native Python.</div>
+        <div class="tag">Twenty-seven games from the golden era of the arcades, 1978 to 1986, each translated routine by routine from its original machine code into native Python.</div>
         <button class="coin" id="coin">▸ INSERT COIN</button>
         <div class="np" aria-live="polite" id="np">NOW SHOWING: SPACE INVADERS · 1978</div>
       </div>
     </div>
   </div>
   <div class="stats">
-    <div><b>24</b><span>arcade games</span></div>
+    <div><b>27</b><span>arcade games</span></div>
     <div><b>5</b><span>CPU families decoded</span></div>
-    <div><b>103K</b><span>lines of Python</span></div>
+    <div><b>111K</b><span>lines of Python</span></div>
     <div><b>0</b><span>emulators used</span></div>
   </div>
 </div></header>
@@ -167,7 +167,7 @@ footer p{margin:0;max-width:46em}
     <div class="step"><div class="n">STAGE 2</div><h3>Translate routine by routine</h3><p>Rewrite each routine as native Python, with no CPU emulation. Integer maths, state machines and data-driven flight paths are kept as the originals had them.</p></div>
     <div class="step"><div class="n">STAGE 3</div><h3>Prove it against MAME</h3><p>Replay recorded games and compare RAM, scores and video frame by frame against the real arcade board running in MAME until they match.</p></div>
   </div>
-  <div class="cpus"><div><b>Intel 8080</b> · Taito</div><div><b>Zilog Z80</b> · Namco, Konami, Tehkan, Taito</div><div><b>MOS 6502</b> · Atari</div><div><b>Motorola 6809</b> · Atari, Williams</div><div><b>Motorola 68010</b> · Atari Games</div></div>
+  <div class="cpus"><div><b>Intel 8080 / 8085</b> · Taito, Amstar</div><div><b>Zilog Z80</b> · Namco, Konami, Midway, Tehkan, Taito</div><div><b>MOS 6502</b> · Atari</div><div><b>Motorola 6809</b> · Atari, Williams</div><div><b>Motorola 68010</b> · Atari Games</div></div>
 </div></section>
 
 <section class="band" id="scores"><div class="wrap">
@@ -189,7 +189,7 @@ footer p{margin:0;max-width:46em}
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p>Arcade Memories is a fan-made, non-commercial study of classic arcade software. It is not affiliated with or endorsed by Atari, Namco, Taito, Konami, Williams, Tehkan or Lucasfilm. Game names and trademarks belong to their owners, and the credit for the original engineering belongs to the people who built these machines.</p>
+  <p>Arcade Memories is a fan-made, non-commercial study of classic arcade software. It is not affiliated with or endorsed by Atari, Namco, Taito, Konami, Williams, Midway, Amstar, Tehkan or Lucasfilm. Game names and trademarks belong to their owners, and the credit for the original engineering belongs to the people who built these machines.</p>
   <p>Built by Michael Archer (<a href="https://github.com/milkeybabes">milkeybabes</a>) with Python &amp; pygame-ce.<br><a href="https://buymeacoffee.com/mikeybabes" rel="noopener">Buy me a coffee</a><br>↑↑↓↓←→←→BA</p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
@@ -211,6 +211,9 @@ const G = [
  {r:'Galaxian',t:'GALAXIAN',y:1979,m:'Namco',cpu:'Z80',c:'#ffc53d',k:'gx',loc:3718,
   d:'A hand port of the Z80 program, with every routine named after its label in the commented disassembly. Includes the swarm march, flagship escorts and the 30 Hz shot flicker.',
   keys:['5 coin','1 start','← → move','Space fire']},
+ {r:'Phoenix',t:'PHOENIX',y:1980,m:'Amstar',cpu:'8085',c:'#ff8a3d',k:'phx',loc:2153,
+  d:'Two waves of small birds, two of large birds, then the mothership: break through its hull and time a shot through the moving shield to hit the pilot. Original tiles drawn at 208 \u00d7 256, with sound synthesised as you play.',
+  keys:['\u2190 \u2192 move','Space fire','Shift shield','5 coin']},
  {r:'Missile_Command',t:'MISSILE COMMAND',y:1980,m:'Atari',cpu:'6502',c:'#e84dff',k:'mc',loc:4320,
   d:'Atari\u2019s 6502 source translated routine by routine, keeping its program labels, byte arithmetic, bitmap drawing and sound sequencer. Three bases, six cities and a trackball, played here with the mouse.',
   keys:['Mouse aim','Ctrl / Alt / Space fire','5 coin','1 start']},
@@ -241,6 +244,9 @@ const G = [
  {r:'Tempest2',t:'TEMPEST\u00b2',y:1981,m:'Atari \u00b7 fan upgrade',cpu:'6502',c:'#b33dff',k:'tem2',loc:3557,
   d:'Will Hollingworth\u2019s fan-made Tempest\u00b2 v1.2, adapted onto the Tempest translation: 32 wells, four geometry modes, 112 starting levels, purple-level combat with three Superzappers and hyperspace streaks.',
   keys:['Mouse / wheel spin','\u2190 \u2192 spin','Space fire','Shift superzap']},
+ {r:'Gorf',t:'GORF',y:1981,m:'Midway',cpu:'Z80',c:'#e0ff3d',k:'gorf',loc:3513,
+  d:'All five missions of Midway\u2019s game, from Astro Battles to the Flag Ship, with the attract sequence, six ranks, alternating two-player turns and the robot\u2019s spoken English taunts.',
+  keys:['Arrows / WASD move','Space fire','5 coin','1 start']},
  {r:'Xevious',t:'XEVIOUS',y:1982,m:'Namco',cpu:'Z80',c:'#9be34f',k:'xev',loc:1459,
   d:'The Zapper and Blaster over one shared landscape: 748 area events, integer movement vectors and adaptive enemy selection, translated from the Z80 disassembly.',
   keys:['5 coin','1 start','Arrows move','Z zapper','X blaster']},
@@ -253,6 +259,9 @@ const G = [
  {r:'SpaceDuel',t:'SPACE DUEL',y:1982,m:'Atari',cpu:'6502',c:'#ff9f1c',k:'sd',loc:6469,
   d:'Atari\u2019s colour-vector shooter with all four original game modes, two ships tethered together with real rigid-body motion, spinning geometric enemies, onslaught rounds and dual-POKEY sound.',
   keys:['A D rotate','W thrust','Space fire','S shield','2 select']},
+ {r:'Millipede',t:'MILLIPEDE',y:1982,m:'Atari',cpu:'6502',c:'#c77dff',k:'mil',loc:2407,
+  d:'Centipede\u2019s sequel: shoot the millipede apart into separate heads, set off DDT clouds to clear a swarm, and steer by trackball, mouse or keyboard. Runs at 60 updates per second on a 240 \u00d7 256 field.',
+  keys:['Arrows move','Space fire','F8 trackball','5 coin']},
  {r:'CrystalCastles',t:'CRYSTAL CASTLES',y:1983,m:'Atari',cpu:'6502',c:'#4de1ff',k:'cc',loc:1724,
   d:'Based on Franz Lanzinger\u2019s revision 3 6502 program: all 37 castles, lifts, gem-eaters, the witch, secret warps and the Hall of Fame, with Bentley Bear steered by trackball or mouse.',
   keys:['Mouse / arrows move','Space jump','5 coin','1 start']},
@@ -301,7 +310,7 @@ const KC=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','
 addEventListener('keydown',e=>{kp=(e.key===KC[kp]||e.key.toLowerCase()===KC[kp])?kp+1:(e.key===KC[0]?1:0);if(kp===KC.length){kp=0;addCredit(99);toast('FREE PLAY UNLOCKED');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.12),i*90))}});
 
 // ---------- cards ----------
-const CPUS=['ALL','8080','Z80','6502','6809','68010'];
+const CPUS=['ALL','8080','8085','Z80','6502','6809','68010'];
 let cpu='ALL';
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
 chips.innerHTML=CPUS.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cpu}">${c}</button>`).join(' ');
@@ -521,6 +530,26 @@ const R={
    if(i%3===0){x.fillStyle='#ffc53d';x.fillRect(bx-4,by-3,8,7)}}
   const fx=[[70,58,'#ff4d4d'],[250,58,'#ffe14d'],[150,108,'#ff9f1c'],[200,158,'#b18cff']];fx.forEach(([a,b,col],k)=>{if(Math.floor(t*1.5+k)%4){x.fillStyle=col;x.beginPath();x.arc(a,b,5,0,7);x.fill();x.fillStyle='#4dff7a';x.fillRect(a-1,b-8,2,4)}});
   x.fillStyle='#fff';x.font='10px monospace';x.fillText('ROUND 1',136,20)},
+ phx(x,t,c){
+  stars(x,t,18);
+  const bird=(bx,by,s,col,fl)=>{x.fillStyle=col;x.beginPath();x.moveTo(bx,by+2*s);x.lineTo(bx-7*s,by-(fl?5:-1)*s);x.lineTo(bx-3*s,by);x.lineTo(bx,by-2*s);x.lineTo(bx+3*s,by);x.lineTo(bx+7*s,by-(fl?5:-1)*s);x.closePath();x.fill();x.fillStyle='#fff';x.fillRect(bx-1,by-1,2,2)};
+  const sway=Math.sin(t*.8)*24;for(let r=0;r<3;r++)for(let i=0;i<8;i++)bird(48+i*32+sway+(r%2)*10,40+r*24,1.6,['#ff4fa3','#ff8a3d','#ffe14d'][r],Math.floor(t*6+i+r)%2);
+  const p=(t*.3)%1;bird(80+p*170,120+Math.sin(p*9)*30,2.4,'#29f0ff',Math.floor(t*4)%2);
+  const px=160+Math.sin(t*1.1)*100;x.fillStyle='#e9e6ff';x.beginPath();x.moveTo(px,206);x.lineTo(px-10,222);x.lineTo(px+10,222);x.closePath();x.fill();
+  if(Math.sin(t*.9)>.55){x.strokeStyle='#ffe14d';x.lineWidth=2;x.beginPath();x.arc(px,214,16,Math.PI,0);x.stroke()}else{x.fillStyle='#fff';x.fillRect(px-1,204-((t*280)%180),2,6)}},
+ gorf(x,t,c){
+  stars(x,t,10);const M=['ASTRO BATTLES','LASER ATTACK','GALAXIANS','SPACE WARP','FLAG SHIP'],mi=Math.floor(t/4)%5;
+  x.fillStyle='#e0ff3d';x.font='10px monospace';x.fillText('MISSION: '+M[mi],8,14);
+  const gx=160+Math.sin(t*.7)*70;x.fillStyle='#ff4d4d';x.beginPath();x.ellipse(gx,44,34,9,0,0,7);x.fill();x.fillStyle='#ffe14d';x.beginPath();x.ellipse(gx,38,14,8,0,Math.PI,0);x.fill();
+  for(let i=0;i<5;i++){x.fillStyle=['#29f0ff','#4dff7a'][i%2];x.fillRect(gx-26+i*13,46,5,3)}
+  for(let r=0;r<2;r++)for(let i=0;i<7;i++){const ex=58+i*34+Math.sin(t*1.2+r)*20,ey=80+r*24+Math.sin(t*3+i)*3;x.fillStyle=r?'#b18cff':'#29f0ff';x.beginPath();x.ellipse(ex,ey,9,4,0,0,7);x.fill();x.fillStyle='#fff';x.fillRect(ex-1,ey-5,2,3)}
+  x.strokeStyle='#4dff7a';x.lineWidth=2;x.beginPath();for(let X=40;X<=280;X+=6){const on=Math.sin(X*.2+t*3)>-.3;if(on){x.moveTo(X,182);x.lineTo(X+4,182)}}x.stroke();
+  const px=160+Math.sin(t*1.3)*100;x.fillStyle='#e9e6ff';x.fillRect(px-9,214,18,6);x.fillRect(px-3,208,6,6);x.fillStyle='#fff';x.fillRect(px-1,204-((t*300)%190),2,7);
+  const bl=((t*.7)%1);x.fillStyle='#ff4d4d';x.fillRect(gx-1,52+bl*160,3,6)},
+ mil(x,t,c){
+  R.cen(x,t,c);
+  const dx=230,dy=70,p=(t*.35)%1;if(p<.6){x.fillStyle='#4dff7a';x.fillRect(dx-12,dy-6,24,12);x.fillStyle='#05040c';x.font='bold 9px monospace';x.fillText('DDT',dx-9,dy+3)}else{const r=(p-.6)/.4*36;x.fillStyle=`rgba(77,255,122,${.55*(1-(p-.6)/.4)})`;x.beginPath();x.arc(dx,dy,r,0,7);x.fill()}
+  const bx=60+Math.sin(t*2)*40,by=((t*90)%260)-10;x.fillStyle='#ffe14d';x.beginPath();x.ellipse(bx,by,5,4,0,0,7);x.fill();x.fillStyle='#e9e6ff';x.globalAlpha=.7;x.beginPath();x.ellipse(bx-4,by-4,4,2,0,0,7);x.ellipse(bx+4,by-4,4,2,0,0,7);x.fill();x.globalAlpha=1},
  rob(x,t,c){
   x.strokeStyle=['#ff4d4d','#ffe14d','#29f0ff','#e84dff'][Math.floor(t*4)%4];x.lineWidth=3;x.strokeRect(6,10,308,222);
   const px=160+Math.sin(t*.9)*60,py=125+Math.sin(t*1.3)*45;

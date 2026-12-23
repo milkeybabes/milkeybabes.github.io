@@ -1,6 +1,6 @@
 # Michael Archer’s Arcade Memories
 
-A single-page, retro arcade showcase for twenty-four native Python arcade translations from the golden era of the arcades.
+A single-page, retro arcade showcase for twenty-seven native Python arcade translations from the golden era of the arcades.
 Everything is in `index.html`: no build step and no dependencies (fonts load from Google Fonts).
 
 ## Publish it on GitHub Pages
@@ -27,9 +27,9 @@ All the games are in the `G` list near the top of the script in `index.html`. Co
 |---|---|
 | `r` | Repo name exactly as on GitHub (builds the source link) |
 | `t` | Title on the marquee |
-| `y`, `m`, `cpu` | Year, maker and original CPU (the CPU must be one of the filter buttons: 8080, Z80, 6502, 6809, 68010) |
+| `y`, `m`, `cpu` | Year, maker and original CPU (the CPU must be one of the filter buttons: 8080, 8085, Z80, 6502, 6809, 68010) |
 | `c` | The cabinet's neon colour |
-| `k` | Which animated preview to show (`inv`, `inv2`, `ast`, `gx`, `mc`, `bz`, `astd`, `cen`, `def`, `sg`, `gg`, `scr`, `tem`, `tem2`, `xev`, `dd`, `rob`, `sd`, `cc`, `sw`, `sf`, `mm`, `esb`, `bb`); reuse the closest one, or ask for a new one |
+| `k` | Which animated preview to show (`inv`, `inv2`, `ast`, `gx`, `phx`, `mc`, `bz`, `astd`, `cen`, `def`, `sg`, `gg`, `scr`, `tem`, `tem2`, `gorf`, `xev`, `dd`, `rob`, `sd`, `mil`, `cc`, `sw`, `sf`, `mm`, `esb`, `bb`); reuse the closest one, or ask for a new one |
 | `loc` | Lines of Python, used for the high-score table |
 
 Cards appear in the order of the list, so keep it in date order. Also update the counts in the hero
